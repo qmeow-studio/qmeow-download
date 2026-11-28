@@ -155,7 +155,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
       <a class="ghost" href="#install">點樣安裝 →</a>
     </div>
     <div class="badges"><span>永久免費</span><span>冇廣告</span><span>為香港人而設</span></div>
-    <p class="meta"><span>Android 5.0 或以上</span><span>約 27 MB</span><span id="ver">最新版本</span></p>
+    <p class="meta"><span>Android 5.0 或以上</span><span id="size">約 34 MB</span><span id="ver">最新版本</span></p>
   </div>
   <div class="stage">
   <div class="phone" aria-label="Q-Meow 倉頡鍵盤示意">
@@ -264,7 +264,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
 
 <script>
 // show the latest version number from GitHub (fails quietly)
-fetch("https://api.github.com/repos/qmeow-studio/qmeow-download/releases/latest").then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.tag_name){document.getElementById("ver").textContent="最新版本 "+j.tag_name.replace(/^v/,"").split("-")[0]}}).catch(function(){});
+fetch("https://api.github.com/repos/qmeow-studio/qmeow-download/releases/latest").then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.tag_name){document.getElementById("ver").textContent="最新版本 "+j.tag_name.replace(/^v/,"").split("-")[0]};if(j&&j.assets){for(var i=0;i<j.assets.length;i++){if(j.assets[i].name==="Q-Meow.apk"&&j.assets[i].size){document.getElementById("size").textContent="約 "+Math.round(j.assets[i].size/1048576)+" MB"}}}}).catch(function(){});
 </script>
 </body>
 </html>

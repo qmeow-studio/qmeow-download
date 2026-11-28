@@ -24,14 +24,16 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-html{background:var(--bg)}
-body{margin:0;color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.7;
-  background:
+html{background:
     radial-gradient(1200px 600px at 85% -10%, rgba(56,214,255,.28), transparent 60%),
     radial-gradient(900px 600px at -10% 20%, rgba(47,123,255,.35), transparent 60%),
     radial-gradient(800px 500px at 50% 110%, rgba(167,123,255,.22), transparent 60%),
-    linear-gradient(180deg,var(--bg) 0%,var(--bg2) 45%,var(--bg) 100%);
-  background-attachment:fixed}
+    linear-gradient(180deg,#051640 0%,#0a2a7a 45%,#051640 100%) var(--bg);
+  min-height:100%}
+/* nothing may stick out sideways: on phones that made the page wider than the screen and left a dark strip on the right */
+html,body{overflow-x:hidden}
+@supports (overflow-x:clip){html,body{overflow-x:clip}}
+body{margin:0;color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.7;background:transparent}
 .wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 a{color:var(--cyan)}
 h1,h2,h3{line-height:1.25;text-wrap:balance;margin:0}

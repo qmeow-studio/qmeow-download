@@ -46,7 +46,7 @@ p{margin:0}
 .top nav a{color:var(--dim);text-decoration:none;padding:6px 12px;border-radius:999px}
 .top nav a:hover{color:#fff;background:var(--surface2)}
 /* hero */
-.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding-block:36px 64px}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center;padding-block:36px 64px}
 .hero h1{font-size:clamp(36px,5.6vw,60px);font-weight:900;letter-spacing:-.01em;text-shadow:0 4px 30px rgba(47,123,255,.45)}
 .hero h1 em{font-style:normal;background:linear-gradient(90deg,#ff5f6d,#ffc371,#ffe259,#3ee68f,#38d6ff,#a77bff,#ff6fb5);-webkit-background-clip:text;background-clip:text;color:transparent}
 .underline{display:block;width:min(320px,70%);height:6px;margin-top:14px;border-radius:6px;background:linear-gradient(90deg,var(--yellow),rgba(255,216,61,0));transform:rotate(-1.5deg)}
@@ -73,9 +73,9 @@ p{margin:0}
 .strip span{white-space:nowrap;padding:4px 10px;border-radius:999px;color:var(--keytxt)}
 .strip .hint{background:rgba(56,214,255,.18);color:var(--cyan);font-weight:700}
 .strip .first{color:var(--cand);font-weight:700}
-.row{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-top:5px}
-.row.mid{padding:0 4.5%;grid-template-columns:repeat(9,1fr)}
-.k{background:var(--key);color:var(--keytxt);border-radius:8px;text-align:center;padding:4px 0 6px;font-size:clamp(15px,2.2vw,20px);box-shadow:0 1px 0 rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.08);position:relative}
+.row{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:clamp(2px,1vw,5px);margin-top:5px}
+.row.mid{padding:0 4.5%;grid-template-columns:repeat(9,minmax(0,1fr))}
+.k{background:var(--key);color:var(--keytxt);border-radius:8px;text-align:center;padding:4px 0 6px;font-size:clamp(13px,4vw,20px);min-width:0;box-shadow:0 1px 0 rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.08);position:relative}
 .k small{display:block;font-family:var(--font-num);font-size:10px;color:#8fa3d6;line-height:1.2}
 .cat{position:absolute;right:-56px;bottom:-86px;width:min(170px,34%);height:auto;filter:drop-shadow(0 10px 20px rgba(0,0,0,.45));pointer-events:none}
 /* sections */
@@ -95,11 +95,15 @@ section h2{font-size:clamp(28px,3.6vw,40px);font-weight:900;margin-top:14px}
 .promise span{color:var(--dim);font-size:15px}
 /* tour */
 .tour{display:grid;gap:26px;margin-top:28px}
-.tour figure{margin:0}
+.tour figure{margin:0;display:flex;flex-direction:column}
+.tour figure figcaption{order:-1;margin:0 0 12px}
 .tour a{display:block;border-radius:20px;transition:transform .2s}
 .tour a:hover{transform:translateY(-3px)}
 .tour img{display:block;width:100%;height:auto;border-radius:20px;border:1px solid rgba(140,200,255,.45);box-shadow:0 0 30px rgba(56,214,255,.25),0 24px 50px -30px rgba(0,0,0,.7);background:#0b2a6b}
-.tour figcaption{color:var(--dim);font-size:14.5px;margin-top:10px;padding-left:4px}
+.tour figcaption{display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap;padding-left:4px;color:var(--dim);font-size:15px}
+.tour figcaption .no{font-family:var(--font-num);font-weight:700;font-size:clamp(34px,7vw,48px);line-height:1;background:linear-gradient(135deg,#7fe7ff,var(--cyan) 45%,var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.tour figcaption b{color:#fff;font-size:clamp(19px,4.6vw,24px);font-weight:900}
+.tour figcaption span:last-child{flex-basis:100%}
 /* install */
 ol.steps{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(2,1fr);gap:16px;counter-reset:s}
 ol.steps li{display:grid;grid-template-columns:44px 1fr;gap:14px;counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px}
@@ -118,10 +122,15 @@ details p{color:var(--dim);margin-top:8px;font-size:15.5px}
 footer{border-top:1px solid var(--line);padding-block:28px 40px;color:var(--dim);font-size:14px;background:rgba(3,12,36,.5)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
 @media (max-width:760px){
-  .hero{grid-template-columns:1fr;gap:34px;padding-block:16px 56px}
+  .hero{grid-template-columns:minmax(0,1fr);gap:34px;padding-block:16px 56px}
   .grid,.promise,ol.steps{grid-template-columns:1fr}
   .top nav{display:none}
   .cat{right:-10px;bottom:-78px;width:30%}
+  .tour{gap:30px;margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)))}
+  .tour a,.tour img{border-radius:0}
+  .tour img{border:0;box-shadow:none}
+  .tour a:hover{transform:none}
+  .tour figcaption{padding:0 max(16px,env(safe-area-inset-left,0px))}
   .stage{margin-bottom:40px}
 }
 @media (prefers-reduced-motion:reduce){.caret{animation:none}.tour a,.btn{transition:none}}
@@ -168,14 +177,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
   <p class="cnote">撳圖可以睇大圖。</p>
   <div class="tour">
     <figure><a href="img/00-cover.webp" target="_blank" rel="noopener"><img src="img/00-cover.webp" alt="Q-Meow：為香港人而設嘅 Android 中文輸入法" width="1600" height="800" loading="eager" decoding="async"></a></figure>
-    <figure><a href="img/01-input.webp" target="_blank" rel="noopener"><img src="img/01-input.webp" alt="01 輸入方法" width="1600" height="900" loading="lazy" decoding="async"></a><figcaption>01 輸入方法：倉頡、速成、筆畫、注音、手寫、英文</figcaption></figure>
-    <figure><a href="img/02-voice.webp" target="_blank" rel="noopener"><img src="img/02-voice.webp" alt="02 語音同粵普" width="1600" height="900" loading="lazy" decoding="async"></a><figcaption>02 語音同粵普：語音輸入、粵普互換、繁簡轉換</figcaption></figure>
-    <figure><a href="img/03-toolbar.webp" target="_blank" rel="noopener"><img src="img/03-toolbar.webp" alt="03 工具列功能" width="1600" height="900" loading="lazy" decoding="async"></a><figcaption>03 工具列功能：剪貼簿、翻譯、讀出、成語、自訂工具列</figcaption></figure>
-    <figure><a href="img/04-look.webp" target="_blank" rel="noopener"><img src="img/04-look.webp" alt="04 外觀與手感" width="1600" height="900" loading="lazy" decoding="async"></a><figcaption>04 外觀與手感：配色、透明度、打字特效、鍵盤大小</figcaption></figure>
-    <figure><a href="img/05-foldable.webp" target="_blank" rel="noopener"><img src="img/05-foldable.webp" alt="05 摺機與平板" width="1600" height="900" loading="lazy" decoding="async"></a><figcaption>05 摺機與平板：分體鍵盤、分體／合併掣、中間文字編輯工具</figcaption></figure>
-    <figure><a href="img/06-elder.webp" target="_blank" rel="noopener"><img src="img/06-elder.webp" alt="06 長者模式" width="1600" height="900" loading="lazy" decoding="async"></a><figcaption>06 長者模式：大字手寫、上鎖、讀出聲、常用句</figcaption></figure>
-    <figure><a href="img/07-privacy.webp" target="_blank" rel="noopener"><img src="img/07-privacy.webp" alt="07 數據與私隱" width="1600" height="900" loading="lazy" decoding="async"></a><figcaption>07 數據與私隱：學過嘅字詞只存喺手機、備份與還原</figcaption></figure>
-    <figure><a href="img/08-shortcuts.webp" target="_blank" rel="noopener"><img src="img/08-shortcuts.webp" alt="08 快捷操作" width="1600" height="800" loading="lazy" decoding="async"></a><figcaption>08 快捷操作：空白鍵左右滑、長按咪高峰、刪除鍵向左掃</figcaption></figure>
+    <figure><a href="img/01-input.webp" target="_blank" rel="noopener"><img src="img/01-input.webp" alt="01 輸入方法" width="1600" height="900" loading="lazy" decoding="async"></a><figcaption><span class="no">01</span><b>輸入方法</b><span>倉頡、速成、筆畫、注音、手寫、英文</span></figcaption></figure>
+    <figure><a href="img/02-voice.webp" target="_blank" rel="noopener"><img src="img/02-voice.webp" alt="02 語音同粵普" width="1600" height="900" loading="lazy" decoding="async"></a><figcaption><span class="no">02</span><b>語音同粵普</b><span>語音輸入、粵普互換、繁簡轉換</span></figcaption></figure>
+    <figure><a href="img/03-toolbar.webp" target="_blank" rel="noopener"><img src="img/03-toolbar.webp" alt="03 工具列功能" width="1600" height="900" loading="lazy" decoding="async"></a><figcaption><span class="no">03</span><b>工具列功能</b><span>剪貼簿、翻譯、讀出、成語、自訂工具列</span></figcaption></figure>
+    <figure><a href="img/04-look.webp" target="_blank" rel="noopener"><img src="img/04-look.webp" alt="04 外觀與手感" width="1600" height="900" loading="lazy" decoding="async"></a><figcaption><span class="no">04</span><b>外觀與手感</b><span>配色、透明度、打字特效、鍵盤大小</span></figcaption></figure>
+    <figure><a href="img/05-foldable.webp" target="_blank" rel="noopener"><img src="img/05-foldable.webp" alt="05 摺機與平板" width="1600" height="900" loading="lazy" decoding="async"></a><figcaption><span class="no">05</span><b>摺機與平板</b><span>分體鍵盤、分體／合併掣、中間文字編輯工具</span></figcaption></figure>
+    <figure><a href="img/06-elder.webp" target="_blank" rel="noopener"><img src="img/06-elder.webp" alt="06 長者模式" width="1600" height="900" loading="lazy" decoding="async"></a><figcaption><span class="no">06</span><b>長者模式</b><span>大字手寫、上鎖、讀出聲、常用句</span></figcaption></figure>
+    <figure><a href="img/07-privacy.webp" target="_blank" rel="noopener"><img src="img/07-privacy.webp" alt="07 數據與私隱" width="1600" height="900" loading="lazy" decoding="async"></a><figcaption><span class="no">07</span><b>數據與私隱</b><span>學過嘅字詞只存喺手機、備份與還原</span></figcaption></figure>
+    <figure><a href="img/08-shortcuts.webp" target="_blank" rel="noopener"><img src="img/08-shortcuts.webp" alt="08 快捷操作" width="1600" height="800" loading="lazy" decoding="async"></a><figcaption><span class="no">08</span><b>快捷操作</b><span>空白鍵左右滑、長按咪高峰、刪除鍵向左掃</span></figcaption></figure>
   </div>
 </div></section>
 

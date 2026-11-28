@@ -88,6 +88,11 @@ details{background:var(--surface);border:1px solid var(--line);border-radius:12p
 summary{cursor:pointer;font-weight:700}
 details p{color:var(--dim);margin-top:8px;font-size:15.5px}
 .cnote{margin-top:16px;color:var(--dim);max-width:48em}
+/* 1.7.287 site: 功能圖解 - the developer's own promo images, in order */
+.tour{display:grid;gap:22px;margin-top:28px}
+.tour figure{margin:0}
+.tour img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--line);box-shadow:0 14px 40px -26px rgba(20,40,80,.45);background:#0b2a6b}
+.tour figcaption{color:var(--dim);font-size:14px;margin-top:8px}
 .giscus{margin-top:20px;max-width:48em}
 .comments{margin-top:24px;background:var(--surface);border:1px dashed var(--line);border-radius:14px;padding:22px;color:var(--dim);max-width:48em}
 footer{border-top:1px solid var(--line);padding-block:28px 40px;color:var(--dim);font-size:14px}
@@ -106,7 +111,7 @@ footer .mail{font-family:var(--font-num);user-select:all}
 <header class="wrap top">
   <img alt="" src="icon.png">
   <b>Q-Meow</b>
-  <nav><a href="#features">功能</a><a href="#install">安裝</a><a href="#faq">常見問題</a><a href="#comments">留言</a></nav>
+  <nav><a href="#tour">圖解</a><a href="#features">功能</a><a href="#install">安裝</a><a href="#faq">常見問題</a><a href="#comments">留言</a></nav>
 </header>
 
 <main>
@@ -130,6 +135,23 @@ footer .mail{font-family:var(--font-num);user-select:all}
     </div>
   </div>
 </div>
+
+<section id="tour"><div class="wrap">
+  <p class="eyebrow">Tour</p>
+  <h2>一圖睇晒 Q-Meow</h2>
+  <p class="cnote">撳圖可以睇大圖。</p>
+  <div class="tour">
+    <figure><a href="img/00-cover.webp" target="_blank" rel="noopener"><img src="img/00-cover.webp" alt="Q-Meow：為香港人而設嘅 Android 中文輸入法" width="1600" height="800" loading="eager" decoding="async"></a></figure>
+    <figure><a href="img/01-input.webp" target="_blank" rel="noopener"><img src="img/01-input.webp" alt="01 輸入方法" width="1600" height="900" loading="lazy" decoding="async"></a><figcaption>01 輸入方法：倉頡、速成、筆畫、注音、手寫、英文</figcaption></figure>
+    <figure><a href="img/02-voice.webp" target="_blank" rel="noopener"><img src="img/02-voice.webp" alt="02 語音同粵普" width="1600" height="900" loading="lazy" decoding="async"></a><figcaption>02 語音同粵普：語音輸入、粵普互換、繁簡轉換</figcaption></figure>
+    <figure><a href="img/03-toolbar.webp" target="_blank" rel="noopener"><img src="img/03-toolbar.webp" alt="03 工具列功能" width="1600" height="900" loading="lazy" decoding="async"></a><figcaption>03 工具列功能：剪貼簿、翻譯、讀出、成語、自訂工具列</figcaption></figure>
+    <figure><a href="img/04-look.webp" target="_blank" rel="noopener"><img src="img/04-look.webp" alt="04 外觀與手感" width="1600" height="900" loading="lazy" decoding="async"></a><figcaption>04 外觀與手感：配色、透明度、打字特效、鍵盤大小</figcaption></figure>
+    <figure><a href="img/05-foldable.webp" target="_blank" rel="noopener"><img src="img/05-foldable.webp" alt="05 摺機與平板" width="1600" height="900" loading="lazy" decoding="async"></a><figcaption>05 摺機與平板：分體鍵盤、分體／合併掣、中間文字編輯工具</figcaption></figure>
+    <figure><a href="img/06-elder.webp" target="_blank" rel="noopener"><img src="img/06-elder.webp" alt="06 長者模式" width="1600" height="900" loading="lazy" decoding="async"></a><figcaption>06 長者模式：大字手寫、上鎖、讀出聲、常用句</figcaption></figure>
+    <figure><a href="img/07-privacy.webp" target="_blank" rel="noopener"><img src="img/07-privacy.webp" alt="07 數據與私隱" width="1600" height="900" loading="lazy" decoding="async"></a><figcaption>07 數據與私隱：學過嘅字詞只存喺手機、備份與還原</figcaption></figure>
+    <figure><a href="img/08-shortcuts.webp" target="_blank" rel="noopener"><img src="img/08-shortcuts.webp" alt="08 快捷操作" width="1600" height="800" loading="lazy" decoding="async"></a><figcaption>08 快捷操作：空白鍵左右滑、長按咪高峰、刪除鍵向左掃</figcaption></figure>
+  </div>
+</div></section>
 
 <section id="features"><div class="wrap">
   <p class="eyebrow">Features</p>

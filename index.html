@@ -6,10 +6,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="icon-192.png">
 <meta property="og:title" content="Q-Meow 鍵盤">
-<meta property="og:description" content="香港人嘅中文鍵盤：倉頡、速成、筆畫、注音、手寫、粵語語音、粵普轉換。永久免費、冇廣告。">
+<meta property="og:description" content="香港人嘅中文鍵盤：倉頡、速成、筆畫、注音、粵拼、手寫、粵語語音、粵普轉換。永久免費、冇廣告。">
 <meta property="og:image" content="icon-192.png">
 <title>Q-Meow 鍵盤</title>
-<meta name="description" content="Q-Meow：香港人嘅中文輸入法。倉頡、速成、筆畫、注音、手寫、粵語語音、粵普轉換，永久免費、冇廣告、唔收集資料。">
+<meta name="description" content="Q-Meow：香港人嘅中文輸入法。倉頡、速成、筆畫、注音、粵拼、手寫、粵語語音、粵普轉換，永久免費、冇廣告、唔收集資料。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
@@ -53,6 +53,8 @@ p{margin:0}
 .lede{color:var(--dim);font-size:18px;margin-top:18px;max-width:30em}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;align-items:center}
 .btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--cyan),var(--blue));color:#fff;text-decoration:none;font-weight:700;font-size:18px;padding:15px 30px;border-radius:999px;box-shadow:0 0 0 1px rgba(255,255,255,.25) inset,0 10px 30px -6px rgba(56,214,255,.65)}
+#dl{flex-direction:column;gap:2px;line-height:1.15;padding:11px 30px}
+#dl small{font-size:13px;font-weight:600;opacity:.9;letter-spacing:.02em}
 .btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
 .btn:focus-visible,.ghost:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
 .ghost{color:var(--ink);text-decoration:none;font-weight:500;padding:12px 18px;border-radius:999px;border:1px solid var(--line)}
@@ -164,9 +166,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
   <div>
     <h1>香港人嘅<br><em>中文鍵盤</em></h1>
     <span class="underline" aria-hidden="true"></span>
-    <p class="lede">倉頡、速成、筆畫、注音、手寫，加埋粵語語音同粵普轉換。永久免費，冇廣告，打嘅字唔會送出手機。</p>
+    <p class="lede">倉頡、速成、筆畫、注音、粵拼、手寫，加埋粵語語音同粵普轉換。永久免費，冇廣告，打嘅字唔會送出手機。</p>
     <div class="cta">
-      <a class="btn" id="dl" href="https://github.com/qmeow-studio/qmeow-download/releases/latest/download/Q-Meow.apk">下載 APK</a>
+      <a class="btn" id="dl" href="https://github.com/qmeow-studio/qmeow-download/releases/latest/download/Q-Meow.apk"><span>下載 APK</span><small id="dlver">最新版本</small></a>
       <a class="ghost" href="#install">點樣安裝 →</a>
     </div>
     <div class="badges"><span>永久免費</span><span>冇廣告</span><span>為香港人而設</span></div>
@@ -299,7 +301,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
     box.innerHTML=html;
   }).catch(function(){document.getElementById("newsList").innerHTML='<p class="cnote">暫時讀唔到更新內容。</p>'});
 })();
-fetch("https://api.github.com/repos/qmeow-studio/qmeow-download/releases/latest").then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.tag_name){document.getElementById("ver").textContent="最新版本 "+j.tag_name.replace(/^v/,"").split("-")[0]};if(j&&j.assets){for(var i=0;i<j.assets.length;i++){if(j.assets[i].name==="Q-Meow.apk"&&j.assets[i].size){document.getElementById("size").textContent="約 "+Math.round(j.assets[i].size/1048576)+" MB"}}}}).catch(function(){});
+fetch("https://api.github.com/repos/qmeow-studio/qmeow-download/releases/latest").then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.tag_name){var v=j.tag_name.replace(/^v/,"").split("-")[0];document.getElementById("ver").textContent="最新版本 "+v;document.getElementById("dlver").textContent="版本 "+v};if(j&&j.assets){for(var i=0;i<j.assets.length;i++){if(j.assets[i].name==="Q-Meow.apk"&&j.assets[i].size){document.getElementById("size").textContent="約 "+Math.round(j.assets[i].size/1048576)+" MB"}}}}).catch(function(){});
 </script>
 </body>
 </html>

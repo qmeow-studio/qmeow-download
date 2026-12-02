@@ -9,3 +9,7 @@
 - 聯絡：qmeow.app@gmail.com
 
 呢個倉庫只放公開下載用嘅 APK 同網站；新版本由 Actions 嘅「Publish APK」由開發倉庫複製過嚟。
+
+## 更新內容
+
+網頁「更新內容」讀 `whatsnew.json`：每次公開新版本，喺最頂加一項（version、date、items）。

@@ -35,11 +35,13 @@ p,li{color:var(--ink)} .back{display:inline-block;margin-bottom:12px;text-decora
 <li><b>翻譯</b>：當你使用翻譯功能，Q-Meow 會先徵求你同意，然後只把你要翻譯的文字經加密連線（HTTPS）送到你在設定中選擇的翻譯服務（MyMemory、DeepL 或 Google Gemini）。如使用 DeepL 或 Gemini，會使用你自己提供的 API 金鑰；金鑰只儲存在本機。這些服務的資料處理受其提供者的私隱政策規管。</li>
 <li><b>手寫輸入</b>：手寫辨識由 Google ML Kit 在你的裝置上進行，你寫的筆劃不會上傳。第一次使用某種語言時，需要從 Google 下載辨識模型。ML Kit 可能會向 Google 傳送有限的技術及診斷資料（例如裝置型號、系統版本、應用程式版本、所用語言及效能數據），用作診斷及改善服務，不包括你寫的內容。詳情請參閱 Google 的 ML Kit 資料披露說明。</li>
 <li><b>讀出</b>：朗讀文字使用你手機內置的文字轉語音引擎。</li>
+<li><b>檢查更新</b>（只限網站版）：你在控制台撳「檢查更新」時，Q-Meow 會連接 GitHub（api.github.com、raw.githubusercontent.com、github.com）讀取最新版本號、更新內容，以及在你同意時下載新版安裝檔。這些連線不會傳送你打過的任何文字；GitHub 會如一般網站一樣收到你的 IP 位址等連線資料。不撳就不會連線。</li>
 </ul>
 <h3>4. 權限</h3>
 <ul>
 <li>麥克風（RECORD_AUDIO）：只用於語音輸入。</li>
-<li>網絡（INTERNET）：只用於翻譯及下載手寫辨識模型。</li>
+<li>網絡（INTERNET）：只用於翻譯、下載手寫辨識模型，以及你撳「檢查更新」時連接 GitHub。</li>
+<li>安裝應用程式（REQUEST_INSTALL_PACKAGES，只限網站版）：只用於安裝你在「檢查更新」下載的 Q-Meow 新版，安裝前 Android 會要求你確認。</li>
 <li>使用者字典（READ/WRITE_USER_DICTIONARY）：讀寫系統內的使用者字典。</li>
 <li>震動（VIBRATE）：按鍵震動回饋。</li>
 </ul>

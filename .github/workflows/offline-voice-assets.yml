@@ -1,0 +1,44 @@
+# Builds the download for Q-Meow 「離線粵語語音」 from the upstream sherpa-onnx release, as a
+# release of this public repository the app can fetch without signing in.
+# Model: WSYue-ASR u2pp_conformer_yue (ASLP-lab, Apache-2.0), converted by sherpa-onnx (Apache-2.0).
+# Each file is checked against its SHA-256 before it is published; the app checks them again.
+name: Offline voice assets
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      TAG: offline-voice-yue-1
+      MODEL: sherpa-onnx-wenetspeech-yue-u2pp-conformer-ctc-zh-en-cantonese-int8-2025-09-10
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Download and check
+        run: |
+          set -euo pipefail
+          curl -fsSL -o m.tar.bz2 "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/$MODEL.tar.bz2"
+          tar -xjf m.tar.bz2
+          cd "$MODEL"
+          echo "201bfd9e12ec4ac9ee3b23c5e071d9fa2381a8b21df317e2e08a170d6f1f55d3  model.int8.onnx" | sha256sum -c
+          echo "c7750677a1183606d2fd6f16d792e06e70d9843dba8a0c6e23a9dec78e06977a  tokens.txt" | sha256sum -c
+          mkdir -p ../out
+          gzip -9 -c model.int8.onnx > ../out/yue-model.int8.onnx.gz
+          gzip -9 -c tokens.txt > ../out/yue-tokens.txt.gz
+          cp README.md ../out/yue-README.md
+          ls -l ../out
+      - name: Publish release
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" out/* -R "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$TAG" out/* -R "$GITHUB_REPOSITORY" --prerelease --latest=false \
+              --title "Q-Meow 離線粵語語音模型（非 App 版本）" \
+              --notes "Q-Meow 控制台「離線語音」會自動下載呢度嘅檔案，唔使手動下載。模型：ASLP-lab WSYue-ASR u2pp_conformer_yue（Apache-2.0），經 k2-fsa/sherpa-onnx 轉換（Apache-2.0）。"
+          fi
+          gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json assets -q '.assets[]|"\(.name) \(.size)"'

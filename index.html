@@ -57,6 +57,10 @@ p{margin:0}
 #dl small{font-size:13px;font-weight:600;opacity:.9;letter-spacing:.02em}
 .btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
 .btn:focus-visible,.ghost:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.older{margin:14px 0 0;font-size:14px;opacity:.85}
+.older a{color:inherit;text-decoration:underline;text-underline-offset:3px;margin:0 2px}
+.older a:hover{color:var(--cyan)}
+.older-note{margin:4px 0 0;font-size:12.5px;opacity:.6;max-width:34em;line-height:1.5}
 .ghost{color:var(--ink);text-decoration:none;font-weight:500;padding:12px 18px;border-radius:999px;border:1px solid var(--line)}
 .ghost:hover{background:var(--surface2)}
 .meta{margin-top:16px;color:var(--dim);font-size:14px;font-family:var(--font-num)}
@@ -173,6 +177,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
     </div>
     <div class="badges"><span>永久免費</span><span>冇廣告</span><span>為香港人而設</span></div>
     <p class="meta"><span>Android 5.0 或以上</span><span id="size">約 34 MB</span><span id="ver">最新版本</span></p>
+    <p class="older" id="older">新版有問題？可以下載<a href="https://github.com/qmeow-studio/qmeow-download/releases">舊版本 ›</a></p>
+    <p class="older-note">裝舊版要先解除安裝新版，設定同自訂字詞會清走；請先喺 Q-Meow 設定「備份與還原」→「匯出備份」，裝好舊版再「匯入備份」。</p>
   </div>
   <div class="stage">
   <div class="phone" aria-label="Q-Meow 倉頡鍵盤示意">
@@ -301,6 +307,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
     box.innerHTML=html;
   }).catch(function(){document.getElementById("newsList").innerHTML='<p class="cnote">暫時讀唔到更新內容。</p>'});
 })();
+fetch("https://api.github.com/repos/qmeow-studio/qmeow-download/releases?per_page=15").then(function(r){return r.ok?r.json():null}).then(function(list){if(!list||!list.length)return;var rel=list.filter(function(x){return !x.draft&&!x.prerelease&&/^v\d/.test(x.tag_name)});if(rel.length<2)return;var html="新版有問題？可以下載舊版本：";rel.slice(1,3).forEach(function(x,i){var v=x.tag_name.replace(/^v/,"").split("-")[0],url="",d=(x.published_at||x.created_at||"").slice(0,10).split("-");for(var k=0;k<x.assets.length;k++){var n=x.assets[k].name;if(/^Q-Meow-.+\.apk$/.test(n)){url=x.assets[k].browser_download_url}else if(!url&&n==="Q-Meow.apk"){url=x.assets[k].browser_download_url}}if(!url)return;html+=(i?"・":"")+'<a href="'+url+'">'+v+(d.length===3?"（"+(+d[1])+" 月 "+(+d[2])+" 日）":"")+"</a>"});html+='・<a href="https://github.com/qmeow-studio/qmeow-download/releases">更多舊版本 ›</a>';document.getElementById("older").innerHTML=html}).catch(function(){});
 fetch("https://api.github.com/repos/qmeow-studio/qmeow-download/releases/latest").then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.tag_name){var v=j.tag_name.replace(/^v/,"").split("-")[0];document.getElementById("ver").textContent="最新版本 "+v;document.getElementById("dlver").textContent="版本 "+v};if(j&&j.assets){for(var i=0;i<j.assets.length;i++){if(j.assets[i].name==="Q-Meow.apk"&&j.assets[i].size){document.getElementById("size").textContent="約 "+Math.round(j.assets[i].size/1048576)+" MB"}}}}).catch(function(){});
 </script>
 </body>
